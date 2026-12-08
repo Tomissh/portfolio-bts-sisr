@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Logo iSi Solutions">
+  <rect width="80" height="80" fill="#121212"/>
+  <g transform="translate(12 13.5)">
+    <g fill="#fff">
+      <rect x="0" y="0" width="42.5" height="8"/>
+      <rect x="0" y="0" width="8" height="35"/>
+      <rect x="13.5" y="13.5" width="42.5" height="8"/>
+      <rect x="0" y="27" width="42.5" height="8"/>
+      <rect x="48" y="13.5" width="8" height="35"/>
+      <rect x="13.5" y="40.5" width="42.5" height="8"/>
+    </g>
+    <g fill="#3b61c7">
+      <rect x="48" y="0" width="8" height="8"/>
+      <rect x="0" y="40.5" width="8" height="8"/>
+    </g>
+    <rect x="0" y="51" width="56" height="2" fill="#5088d1"/>
+  </g>
+</svg>

@@ -277,6 +277,34 @@
       .skills-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
     }
 
+    /* ── À propos : texte et centres d'intérêt ── */
+    .propos-text { max-width: 560px; }
+    .propos-text p { margin-bottom: 0.8rem; line-height: 1.65; }
+    .interets { display: grid; gap: 12px; width: 100%; max-width: 560px; }
+    .interet {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 16px;
+      background: #fff; border: 1px solid #e8e9f3; border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(102,126,234,0.10);
+    }
+    .interet-icon {
+      flex: none; width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; background: var(--primary-soft);
+    }
+    .interet h4 { font-size: 1rem; font-weight: 700; margin: 2px 0 4px; }
+    .interet p { font-size: 0.9rem; line-height: 1.55; margin: 0; color: #555; }
+    .interet-parcours {
+      list-style: none; margin: 8px 0; padding: 0 0 0 12px;
+      border-left: 2px solid var(--primary-soft);
+      font-size: 0.88rem; line-height: 1.5; color: #555;
+    }
+    .interet-parcours li { margin-bottom: 6px; }
+    .interet-parcours span {
+      display: block; font-size: 0.75rem; font-weight: 700;
+      color: var(--primary); letter-spacing: 0.02em;
+    }
+
     /* ══════════════════════════════════════════════════════════
        PARCOURS — frise verticale
     ══════════════════════════════════════════════════════════ */
@@ -354,6 +382,7 @@
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 0.9rem; flex-shrink: 0;
     }
+    img.company-logo { object-fit: cover; border-radius: 14px; }
     .company-meta { list-style: none; padding: 0; margin: 0.75rem 0 0; text-align: left; width: 100%; }
     .company-meta li {
       display: flex; align-items: center; gap: 8px;
@@ -762,20 +791,39 @@
       </div>
       <div class="col-md-6 d-flex flex-column align-items-center justify-content-start">
         <h2 class="text-center">À propos de moi</h2>
-        <p class="text-center">Étudiant en BTS SIO SISR, en apprentissage chez iSi Solutions.</p>
+        <div class="propos-text">
+          <p>Actuellement étudiant en BTS SIO option SISR au <strong>CAMPUS IT – Saint Michel Annecy</strong>, ainsi qu'en alternance chez <strong>iSi Solutions</strong> à Annecy depuis août 2025, j'apprends au quotidien à administrer et faire évoluer des infrastructures informatiques : serveurs Windows, Active Directory, virtualisation, Microsoft 365 et support aux utilisateurs.</p>
+          <p>Mon parcours n'est pas tout à fait linéaire. Après un Bac STMG option Systèmes d'Information de Gestion, préparé en sport-études, j'ai consacré deux ans au handball de haut niveau en centre de formation, puis trois ans comme assistant d'éducation au collège La Salle d'Annecy-le-Vieux. Ces expériences m'ont appris la rigueur, l'esprit d'équipe et le sens du service, des qualités que je mets aujourd'hui au profit des utilisateurs que j'accompagne.</p>
+        </div>
         <h3 class="text-center mt-4">Mes Compétences</h3>
         <div class="skills-marquee mt-3">
           <div class="skills-track">
             <span class="skill-chip"><span class="skill-icon">🪟</span>Windows</span>
-            <span class="skill-chip"><span class="skill-icon">🐧</span>Linux</span>
             <span class="skill-chip"><span class="skill-icon">👥</span>Active Directory</span>
             <span class="skill-chip"><span class="skill-icon">🖥️</span>RDS</span>
+            <span class="skill-chip"><span class="skill-icon">🗄️</span>Hyper-V</span>
           </div>
           <div class="skills-track reverse">
-            <span class="skill-chip"><span class="skill-icon">🌐</span>Réseaux</span>
+            <span class="skill-chip"><span class="skill-icon">☁️</span>Microsoft 365</span>
             <span class="skill-chip"><span class="skill-icon">🔒</span>VPN</span>
-            <span class="skill-chip"><span class="skill-icon">🎨</span>HTML/CSS</span>
-            <span class="skill-chip"><span class="skill-icon">⚡</span>JavaScript</span>
+            <span class="skill-chip"><span class="skill-icon">📊</span>Supervision</span>
+            <span class="skill-chip"><span class="skill-icon">🎫</span>GLPI</span>
+          </div>
+        </div>
+        <h3 class="text-center mt-4">Centres d'intérêt</h3>
+        <div class="interets mt-2">
+          <div class="interet">
+            <span class="interet-icon">🤾</span>
+            <div>
+              <h4>Handball</h4>
+              <p>Ma grande passion, pratiquée à haut niveau depuis le lycée.</p>
+              <ul class="interet-parcours">
+                <li><span>2017 – 2020</span>Sport-études au Pôle Espoir de Saint-Raphaël, pendant mes trois années de lycée</li>
+                <li><span>2020 – 2022</span>Centre de formation du <strong>SRVHB</strong> (Saint-Raphaël Var Handball)</li>
+                <li><span>Depuis 2022</span>Joueur au <strong>Annecy CSAV</strong> en National 1, le club qui m'a recruté et m'a amené à m'installer à Annecy</li>
+              </ul>
+              <p>Concilier le sport de haut niveau avec les études puis le travail m'a appris l'exigence, l'organisation et le sens du collectif, un état d'esprit que j'applique aussi dans mon métier.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -790,15 +838,23 @@
           <div class="card timeline-card"><div class="card-body">
             <span class="timeline-date">2017 – 2020</span>
             <h5 class="card-title">Bac STMG</h5>
-            <p class="card-text mb-0">Option Systèmes d'Informations aux Organisations</p>
+            <p class="card-text mb-0">Option Systèmes d'Information de Gestion (SIG)<br>Lycée Saint-Exupéry, Saint-Raphaël, en sport-études au Pôle Espoir handball</p>
           </div></div>
         </li>
         <li class="timeline-item">
           <span class="timeline-dot">🤾</span>
           <div class="card timeline-card"><div class="card-body">
             <span class="timeline-date">2020 – 2022</span>
-            <h5 class="card-title">Sport de haut niveau</h5>
-            <p class="card-text mb-0">Centre de formation de Handball</p>
+            <h5 class="card-title">Centre de formation de handball</h5>
+            <p class="card-text mb-0">SRVHB (Saint-Raphaël Var Handball), Saint-Raphaël</p>
+          </div></div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot">🏟️</span>
+          <div class="card timeline-card"><div class="card-body">
+            <span class="timeline-date">2022 – aujourd'hui</span>
+            <h5 class="card-title">Joueur au Annecy CSAV</h5>
+            <p class="card-text mb-0">Handball, National 1. Recruté par le club, je me suis installé à Annecy</p>
           </div></div>
         </li>
         <li class="timeline-item">
@@ -812,9 +868,9 @@
         <li class="timeline-item is-current">
           <span class="timeline-dot">💻</span>
           <div class="card timeline-card"><div class="card-body">
-            <span class="timeline-date">Actuellement</span>
-            <h5 class="card-title">BTS SIO</h5>
-            <p class="card-text mb-0">Option Solutions d'Infrastructures, Systèmes et Réseaux en Apprentissage</p>
+            <span class="timeline-date">2025 – aujourd'hui · 2<sup>e</sup> année</span>
+            <h5 class="card-title">BTS SIO option SISR</h5>
+            <p class="card-text mb-0">Solutions d'Infrastructures, Systèmes et Réseaux<br>CAMPUS IT – Saint Michel Annecy, en alternance chez iSi Solutions</p>
           </div></div>
         </li>
       </ol>
@@ -831,11 +887,13 @@
       <div class="row">
         <div class="col-md-4 mb-4">
           <div class="card h-100"><div class="card-body company-card">
-            <div class="company-logo">iS</div>
+            <img class="company-logo" src="images/logo-isi.svg" alt="Logo iSi Solutions">
             <h5 class="card-title mb-0">iSi Solutions</h5>
             <p class="card-text mb-0">Infogérance &amp; services informatiques</p>
             <ul class="company-meta">
-              <li>📍 Annecy</li>
+              <li>📍 Annecy, Haute-Savoie</li>
+              <li>👥 15 salariés</li>
+              <li>🧑‍💻 Technicien support (helpdesk)</li>
               <li>📅 Depuis le 1er août 2025</li>
               <li>🎓 Alternance BTS SIO SISR</li>
             </ul>
@@ -846,14 +904,26 @@
             <h5 class="card-title">Présentation</h5>
             <p class="card-text">
               iSi Solutions est une entreprise d'infogérance qui accompagne les entreprises dans la gestion
-              de leur parc informatique : maintenance, support utilisateurs, administration des serveurs et
-              des réseaux, et mise en place de solutions adaptées à leurs besoins.
+              et le développement de leur parc informatique : maintenance, support utilisateurs, administration
+              des serveurs et des réseaux, et mise en place de solutions adaptées à leurs besoins.
             </p>
-            <h5 class="card-title mt-4">Mes missions</h5>
+            <p class="card-text">
+              L'entreprise compte aujourd'hui 15 salariés (commerciaux, administration, équipe technique) et
+              intervient pour des PME et des collectivités dans toute la Haute-Savoie : Annecy, Bons-en-Chablais,
+              Rumilly…
+            </p>
+            <h5 class="card-title mt-4">Mon poste : technicien support (helpdesk)</h5>
+            <p class="card-text">
+              Je fais partie de la hotline : je prends les appels des clients, je diagnostique leurs problèmes et
+              j'interviens à distance sur leurs postes pour les résoudre.
+            </p>
             <ul class="mission-list">
-              <li>Mission à compléter</li>
-              <li>Mission à compléter</li>
-              <li>Mission à compléter</li>
+              <li>Prise en charge et suivi des tickets de support, de l'appel du client jusqu'à la résolution</li>
+              <li>Intervention à distance sur les postes des utilisateurs</li>
+              <li>Administration Microsoft 365 : comptes, licences, messagerie</li>
+              <li>Dépannage de la suite Office</li>
+              <li>Résolution des problèmes de connexion VPN</li>
+              <li>Interventions sur les serveurs des clients : NAS, hôtes Hyper-V…</li>
             </ul>
           </div></div>
         </div>
