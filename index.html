@@ -629,6 +629,17 @@
     .projet-card { cursor: pointer; }
     .projet-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
     .projet-card .veille-hint { margin: 0.75rem 0 0; }
+    .projet-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 0.78rem; color: #777; margin-bottom: 0.6rem;
+    }
+    .projet-status {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+    }
+    .projet-status.is-done    { background: #e3f9e5; color: #2b8a3e; }
+    .projet-status.is-current { background: var(--accent-soft); color: var(--accent-ink); }
+    .projet-cadre { font-size: 0.82rem; color: #777; font-style: italic; }
+    .projet-note  { font-size: 0.85rem; color: #777; font-style: italic; margin-top: 0.75rem; }
     .projet-detail { display: none; }
 
     .modal-box h4 {
@@ -952,75 +963,88 @@
     <div id="projets" class="mb-5">
       <h2>Mes projets</h2>
       <div class="row">
-        <div class="col-md-4 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
           <div class="card h-100 projet-card" tabindex="0" role="button" aria-haspopup="dialog"><div class="card-body d-flex flex-column">
-            <h5 class="card-title">Configuration VPN</h5>
-            <p class="card-text">Installation et configuration d'un VPN avec OpenVPN.</p>
+            <div class="projet-meta">
+              <span class="projet-status is-done">Réalisé</span>
+              <span>Sept. – déc. 2026 · Formation</span>
+            </div>
+            <h5 class="card-title">Serveur de déploiement FOG</h5>
+            <p class="card-text">Mise en place d'un serveur FOG virtualisé sous VMware, derrière un routeur OPNsense, pour déployer des postes par le réseau.</p>
             <div class="veille-tags">
-              <span class="tag" data-theme="Infra">Réseau</span>
-              <span class="tag" data-theme="Cyber">Sécurité</span>
+              <span class="tag" data-theme="Infra">Déploiement</span>
+              <span class="tag" data-theme="Infra">VMware</span>
+              <span class="tag" data-theme="Cyber">OPNsense</span>
             </div>
             <span class="veille-hint">Cliquer pour voir le détail</span>
             <div class="projet-detail">
+              <p class="projet-cadre">Projet de formation · CAMPUS IT – Saint Michel Annecy · Septembre à décembre 2026</p>
               <h4>Contexte</h4>
-              <p>Permettre à des utilisateurs nomades d'accéder de manière sécurisée aux ressources du réseau interne de l'entreprise depuis l'extérieur.</p>
+              <p>Installer, configurer ou réinstaller des postes un par un prend du temps. Un serveur de déploiement permet de créer une image de référence, puis de l'installer sur plusieurs machines par le réseau (démarrage PXE).</p>
               <h4>Réalisation</h4>
               <ul class="mission-list">
-                <li>Installation du serveur OpenVPN et génération de l'autorité de certification (PKI)</li>
-                <li>Création des certificats serveur et clients</li>
-                <li>Configuration du tunnel, du routage et des règles de pare-feu</li>
-                <li>Déploiement du client et tests de connexion depuis l'extérieur</li>
+                <li>Création de l'infrastructure virtuelle sous VMware</li>
+                <li>Installation et configuration du routeur-pare-feu OPNsense pour isoler le réseau du projet</li>
+                <li>Configuration du DHCP pour le démarrage réseau (PXE) des postes</li>
+                <li>Installation et paramétrage du serveur FOG</li>
+                <li>Capture d'une image de référence puis déploiement sur des postes clients</li>
               </ul>
               <h4>Compétences mobilisées</h4>
-              <p>Chiffrement et certificats, routage, sécurisation des accès distants.</p>
+              <p>Virtualisation, routage et filtrage avec OPNsense, services DHCP et PXE, déploiement d'images système.</p>
             </div>
           </div></div>
         </div>
-        <div class="col-md-4 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
           <div class="card h-100 projet-card" tabindex="0" role="button" aria-haspopup="dialog"><div class="card-body d-flex flex-column">
-            <h5 class="card-title">Accès Serveur</h5>
-            <p class="card-text">Configuration d'un utilisateur et mise en place d'un accès à un serveur avec RDS.</p>
+            <div class="projet-meta">
+              <span class="projet-status is-current">En cours</span>
+              <span>Depuis sept. 2026 · Formation</span>
+            </div>
+            <h5 class="card-title">Mise en place d'un Active Directory</h5>
+            <p class="card-text">Création d'un domaine Active Directory pour centraliser la gestion des utilisateurs, des groupes et des postes.</p>
             <div class="veille-tags">
               <span class="tag" data-theme="Identité">Active Directory</span>
               <span class="tag" data-theme="Infra">Windows Server</span>
             </div>
             <span class="veille-hint">Cliquer pour voir le détail</span>
             <div class="projet-detail">
+              <p class="projet-cadre">Projet de formation · CAMPUS IT – Saint Michel Annecy · En cours depuis septembre 2026</p>
               <h4>Contexte</h4>
-              <p>Donner à un nouvel utilisateur un accès à distance à ses applications métier hébergées sur un serveur Windows via les services Bureau à distance (RDS).</p>
-              <h4>Réalisation</h4>
+              <p>Une organisation a besoin de gérer ses utilisateurs, ses groupes et ses postes depuis un point central, avec une authentification unique sur le réseau.</p>
+              <h4>Objectifs du projet</h4>
               <ul class="mission-list">
-                <li>Création du compte utilisateur dans l'Active Directory</li>
-                <li>Ajout aux groupes de sécurité adaptés (dont les utilisateurs du Bureau à distance)</li>
-                <li>Attribution des droits sur les ressources et partages nécessaires</li>
-                <li>Test de la connexion RDS et accompagnement de l'utilisateur</li>
+                <li>Installer Windows Server et promouvoir le serveur en contrôleur de domaine</li>
+                <li>Organiser l'annuaire en unités d'organisation</li>
+                <li>Créer les utilisateurs, les groupes et intégrer les postes au domaine</li>
               </ul>
-              <h4>Compétences mobilisées</h4>
-              <p>Administration Active Directory, gestion des droits, services RDS.</p>
+              <p class="projet-note">Ce projet est en cours : le détail des réalisations sera complété au fil de son avancement.</p>
             </div>
           </div></div>
         </div>
-        <div class="col-md-4 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
           <div class="card h-100 projet-card" tabindex="0" role="button" aria-haspopup="dialog"><div class="card-body d-flex flex-column">
-            <h5 class="card-title">Utilisateur Scan</h5>
-            <p class="card-text">Configuration d'un profil utilisateur de dossier de scan pour un copieur.</p>
+            <div class="projet-meta">
+              <span class="projet-status is-current">En cours</span>
+              <span>Depuis sept. 2026 · Formation</span>
+            </div>
+            <h5 class="card-title">Mise en place d'un serveur de fichiers</h5>
+            <p class="card-text">Création d'un serveur de fichiers avec des dossiers partagés et des droits d'accès adaptés à chaque service.</p>
             <div class="veille-tags">
-              <span class="tag" data-theme="Identité">Active Directory</span>
-              <span class="tag" data-theme="Infra">Partage réseau</span>
+              <span class="tag" data-theme="Infra">Windows Server</span>
+              <span class="tag" data-theme="Infra">Partage de fichiers</span>
             </div>
             <span class="veille-hint">Cliquer pour voir le détail</span>
             <div class="projet-detail">
+              <p class="projet-cadre">Projet de formation · CAMPUS IT – Saint Michel Annecy · En cours depuis septembre 2026</p>
               <h4>Contexte</h4>
-              <p>Permettre au copieur multifonction d'envoyer les documents numérisés directement dans un dossier réseau de l'utilisateur (scan vers dossier SMB).</p>
-              <h4>Réalisation</h4>
+              <p>Les utilisateurs d'une organisation ont besoin d'un espace central pour stocker et partager leurs documents, avec un accès limité aux personnes autorisées.</p>
+              <h4>Objectifs du projet</h4>
               <ul class="mission-list">
-                <li>Création d'un compte de service dédié au copieur</li>
-                <li>Création du dossier de scan et configuration du partage et des permissions NTFS</li>
-                <li>Paramétrage du profil de destination dans l'interface du copieur</li>
-                <li>Test de numérisation et vérification de la réception des fichiers</li>
+                <li>Installer et configurer le rôle de serveur de fichiers</li>
+                <li>Créer l'arborescence des dossiers partagés</li>
+                <li>Attribuer les droits d'accès (partage et NTFS) selon les groupes</li>
               </ul>
-              <h4>Compétences mobilisées</h4>
-              <p>Partages réseau SMB, permissions NTFS, configuration de périphériques.</p>
+              <p class="projet-note">Ce projet est en cours : le détail des réalisations sera complété au fil de son avancement.</p>
             </div>
           </div></div>
         </div>
