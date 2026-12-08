@@ -277,10 +277,24 @@
       .skills-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
     }
 
+    /* ── À propos : photo à côté de la présentation ── */
+    .propos-intro { display: flex; gap: 32px; align-items: center; }
+    #PhT {
+      flex: none; width: 180px; max-width: none; height: auto;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(26,27,46,0.16);
+    }
+    .propos-sub { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+    @media (max-width: 767.98px) {
+      .propos-intro { flex-direction: column; gap: 20px; }
+      #PhT { width: 160px; }
+    }
+
     /* ── À propos : texte et centres d'intérêt ── */
-    .propos-text { max-width: 560px; }
+    .propos-text { max-width: 760px; }
+    .propos-text p:last-child { margin-bottom: 0; }
     .propos-text p { margin-bottom: 0.8rem; line-height: 1.65; }
-    .interets { display: grid; gap: 12px; width: 100%; max-width: 560px; }
+    .interets { display: grid; gap: 12px; width: 100%; }
     .interet {
       display: flex; gap: 14px; align-items: flex-start;
       padding: 14px 16px;
@@ -785,18 +799,19 @@
   <main class="container my-5">
 
     <!-- ── À PROPOS ─────────────────────────────────────────── -->
-    <div id="propos" class="row mb-5 align-items-start">
-      <div class="col-md-6 d-flex flex-column align-items-center justify-content-center">
-        <img id="PhT" src="images/PhotoTom.jpg" alt="Photo de profil" class="img-fluid rounded">
-      </div>
-      <div class="col-md-6 d-flex flex-column align-items-center justify-content-start">
-        <h2 class="text-center">À propos de moi</h2>
+    <div id="propos" class="mb-5">
+      <h2>À propos de moi</h2>
+      <div class="propos-intro">
+        <img id="PhT" src="images/PhotoTom.jpg" alt="Photo de profil">
         <div class="propos-text">
           <p>Actuellement étudiant en BTS SIO option SISR au <strong>CAMPUS IT – Saint Michel Annecy</strong>, ainsi qu'en alternance chez <strong>iSi Solutions</strong> à Annecy depuis août 2025, j'apprends au quotidien à administrer et faire évoluer des infrastructures informatiques : serveurs Windows, Active Directory, virtualisation, Microsoft 365 et support aux utilisateurs.</p>
           <p>Mon parcours n'est pas tout à fait linéaire. Après un Bac STMG option Systèmes d'Information de Gestion, préparé en sport-études, j'ai consacré deux ans au handball de haut niveau en centre de formation, puis trois ans comme assistant d'éducation au collège La Salle d'Annecy-le-Vieux. Ces expériences m'ont appris la rigueur, l'esprit d'équipe et le sens du service, des qualités que je mets aujourd'hui au profit des utilisateurs que j'accompagne.</p>
         </div>
-        <h3 class="text-center mt-4">Mes Compétences</h3>
-        <div class="skills-marquee mt-3">
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 mb-4">
+        <h3 class="propos-sub">Mes compétences</h3>
+        <div class="skills-marquee">
           <div class="skills-track">
             <span class="skill-chip"><span class="skill-icon">🪟</span>Windows</span>
             <span class="skill-chip"><span class="skill-icon">👥</span>Active Directory</span>
@@ -810,8 +825,10 @@
             <span class="skill-chip"><span class="skill-icon">🎫</span>GLPI</span>
           </div>
         </div>
-        <h3 class="text-center mt-4">Centres d'intérêt</h3>
-        <div class="interets mt-2">
+        </div>
+        <div class="col-12 mb-4">
+        <h3 class="propos-sub">Centres d'intérêt</h3>
+        <div class="interets">
           <div class="interet">
             <span class="interet-icon">🤾</span>
             <div>
@@ -825,6 +842,7 @@
               <p>Concilier le sport de haut niveau avec les études puis le travail m'a appris l'exigence, l'organisation et le sens du collectif, un état d'esprit que j'applique aussi dans mon métier.</p>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
