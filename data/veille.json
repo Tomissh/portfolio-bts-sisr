@@ -1,0 +1,338 @@
+[
+  {
+    "mois": "2026-11",
+    "resume": "La transposition de NIS 2 avance à l'Assemblée avec une exigence de souveraineté, tandis que les études montrent que les organisations restent très dépendantes de leurs fournisseurs.",
+    "themes": ["Cyber", "Réglementation", "Cloud"],
+    "actus": [
+      {
+        "titre": "Les députés adoptent la loi Résilience qui transpose NIS 2",
+        "date": "2026-11-17",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/cybersecurite/la-cybersecurite-devient-un-enjeu-de-souverainete-les-deputes-votent-le-projet-de-loi-de-transposition-de-nis-2-et-renforcent-les-exigences-pour-les-organisations.KARHGZ7JSFGNTASGD2LOT2AEEU.html",
+        "resume": "Adopté en première lecture par 464 voix contre 64, le texte élargit le périmètre régulé de 6 à 18 secteurs (environ 15 000 entités). Les députés y ont ajouté l'obligation de recourir à des solutions protégées des lois extraterritoriales étrangères."
+      },
+      {
+        "titre": "Seules 22 % des organisations françaises peuvent remplacer un fournisseur critique",
+        "date": "2026-11-12",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/souverainete-numerique-seules-22-des-grandes-entreprises-francaises-sont-pretes-a-changer-de-fournisseur-critique-pour-leur-systeme-dinformation.L2GLWFQQ5BD7FHI3ZYK4XSMT2M.html",
+        "resume": "Selon l'indice de souveraineté numérique d'IBM, 22 % des organisations françaises interrogées disposent de dispositifs solides pour changer de fournisseur critique, contre 29 % sur l'ensemble du panel."
+      },
+      {
+        "titre": "Cybersécurité : la souveraineté entre dans les stratégies, pas encore dans les achats",
+        "date": "2026-11-24",
+        "source": "Silicon.fr",
+        "lien": "https://www.silicon.fr/cybersecurite-1371/dependances-cyber-la-souverainete-sinvite-dans-les-strategies-pas-encore-dans-les-outils-230666",
+        "resume": "Une étude du Cesin et du Campus Cyber montre que 80 % des répondants intègrent la souveraineté à leur stratégie, mais que seuls 27 % en font un critère principal de leurs achats de solutions de cybersécurité."
+      },
+      {
+        "titre": "Présidentielle 2027 : Numeum propose cinq mesures pour la souveraineté numérique",
+        "date": "2026-11-18",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/presidentielle-2027-numeum-propose-cinq-mesures-pour-renforcer-la-souverainete-numerique-francaise",
+        "resume": "Le syndicat professionnel du numérique publie un manifeste à destination des candidats, avec notamment l'objectif de porter la recherche et développement à 4 % du PIB d'ici 2035."
+      },
+      {
+        "titre": "Cloud souverain : l'Europe cherche à réduire sa dépendance aux géants américains",
+        "date": "2026-11-23",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/cloud-souverain-l-europe-cherche-a-reduire-sa-dependance-aux-geants-americains",
+        "resume": "Administrations et entreprises européennes veulent garder davantage le contrôle opérationnel de leurs infrastructures, mais AWS, Microsoft et Google restent largement dominants et adaptent leurs offres « souveraines »."
+      }
+    ]
+  },
+  {
+    "mois": "2026-10",
+    "resume": "La Cour des comptes pousse l'État à sortir de Microsoft, alors que la France n'a toujours pas transposé NIS 2.",
+    "themes": ["Cyber", "Réglementation"],
+    "actus": [
+      {
+        "titre": "La Cour des comptes veut accélérer la sortie de Microsoft dans les ministères",
+        "date": "2026-10-22",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/applications-developpement/2026-10-28-la-cour-des-comptes-veut-accelerer-la-sortie-de-microsoft-dans-les-ministeres",
+        "resume": "Le rapport appelle les ministères à migrer vers des logiciels libres, avec un début de transition en 2027 et une sortie progressive de Microsoft vers 2031. Sur environ 100 M€ de dépenses bureautiques de l'État en 2025, Microsoft en capte près de 80 %."
+      },
+      {
+        "titre": "NIS 2 : la France traîne encore des pieds",
+        "date": "2026-10-06",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/cybersecurite/strategie-nationale-de-cybersecurite-malgre-ses-injonctions-aux-entreprises-letat-traine-les-pieds-sur-nis-2.U6KRH7LUF5EP3JRZSR2QHMGSIA.html",
+        "resume": "Alors que la directive devait être transposée avant le 17 octobre 2024, l'État demande aux entreprises de se préparer sans avoir encore adopté sa propre loi."
+      }
+    ]
+  },
+  {
+    "mois": "2026-09",
+    "resume": "Un pacte entre l'État et la filière fait de la commande publique un levier pour les solutions françaises, alors que la dépendance à Microsoft reste massive.",
+    "themes": ["Cloud", "IA", "Réglementation"],
+    "actus": [
+      {
+        "titre": "UECC 2026 : un Pacte numérique et IA signé entre l'État et la filière",
+        "date": "2026-09-10",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/actualites/lire-uecc-2026-un-pacte-numerique-et-ia-pour-renforcer-la-souverainete-numerique-100780.html",
+        "resume": "Plus de 800 acteurs publics et privés réunis à Station F pour les Universités d'été de la cybersécurité et du cloud de confiance. Le pacte vise à faire de la commande publique un levier pour les solutions françaises et européennes."
+      },
+      {
+        "titre": "SecNumCloud 3.2 devient obligatoire pour une large partie de l'État",
+        "date": "2026-09",
+        "source": "Silicon.fr",
+        "lien": "https://www.silicon.fr/cloud-1370/secnumcloud-3-2-paris-impose-le-cloud-souverain-par-la-voie-reglementaire-228968",
+        "resume": "Un arrêté du 12 août 2026 approuve la version 3.2 du référentiel de l'ANSSI et le rend contraignant pour une grande partie de l'administration centrale. Les hôpitaux et les collectivités restent hors champ."
+      },
+      {
+        "titre": "Souveraineté numérique : le diagnostic fait consensus, pas le remède",
+        "date": "2026-09",
+        "source": "Silicon.fr",
+        "lien": "https://www.silicon.fr/workspace-1376/souverainete-numerique-le-diagnostic-fait-consensus-pas-le-remede-228911",
+        "resume": "Selon une étude Lecko réalisée avec Ipsos, trois quarts des environnements de travail numériques en France reposent sur Microsoft. Dans le secteur public, seuls 14 % des répondants utilisent une alternative à Microsoft ou Google."
+      },
+      {
+        "titre": "Le choc des réalités face aux illusions de l'autonomie",
+        "date": "2026-09-18",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/it-direction/2026-09-18-souverainete-numerique-le-choc-des-realites-face-aux-illusions-de-l-autonomie",
+        "resume": "L'éditeur Generix témoigne avoir perdu l'accès à ses outils de développement hébergés dans un cloud américain le 12 juin 2026, à la suite d'une directive du gouvernement américain : un exemple concret du risque de dépendance."
+      }
+    ]
+  },
+  {
+    "mois": "2026-08",
+    "resume": "L'AI Act entre en application générale le 2 août, et le référentiel SecNumCloud 3.2 reçoit une valeur réglementaire.",
+    "themes": ["IA", "Réglementation", "Cloud"],
+    "actus": [
+      {
+        "titre": "AI Act : les règles de transparence s'appliquent depuis le 2 août",
+        "date": "2026-08-02",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/intelligence-artificielle/ia-generative/ai-act-ces-regles-et-nouvelles-exigences-de-transparence-appliquees-depuis-le-2-aout-par-la-commission-europeenne.6WIMKTS2UNFOVDHPWWB35WNFLM.html",
+        "resume": "Les chatbots doivent indiquer qu'ils ne sont pas humains et les deepfakes doivent être signalés. Le Bureau de l'IA et les autorités nationales peuvent désormais contrôler et sanctionner, jusqu'à 15 M€ ou 3 % du chiffre d'affaires mondial."
+      },
+      {
+        "titre": "La Commission commence à faire appliquer la législation sur l'IA",
+        "date": "2026-07-31",
+        "source": "Commission européenne",
+        "lien": "https://france.representation.ec.europa.eu/informations-et-evenements/informations/ia-la-commission-commencera-faire-appliquer-la-legislation-de-lue-et-les-nouvelles-exigences-de-2026-07-31_fr",
+        "resume": "Les règles sur les pratiques interdites, la transparence et les modèles d'IA à usage général deviennent exécutoires. Les règles pour les systèmes à haut risque sont reportées à décembre 2027 et août 2028."
+      },
+      {
+        "titre": "Le 2 août, l'AI Act avance et recule à la fois",
+        "date": "2026-08-02",
+        "source": "Next",
+        "lien": "https://next.ink/249636/le-2-aout-lai-act-avance-et-recule-a-la-fois/",
+        "resume": "Le texte entre en application, mais l'« AI Omnibus » entré en vigueur le 27 juillet repousse une partie des obligations, ce qui allège le calendrier pour les entreprises."
+      },
+      {
+        "titre": "SecNumCloud 3.2 approuvé par arrêté",
+        "date": "2026-08-12",
+        "source": "Silicon.fr",
+        "lien": "https://www.silicon.fr/cloud-1370/secnumcloud-3-2-paris-impose-le-cloud-souverain-par-la-voie-reglementaire-228968",
+        "resume": "Pour la première fois, le référentiel de l'ANSSI qui qualifie les clouds de confiance devient pleinement contraignant pour une large partie de la sphère publique centrale."
+      }
+    ]
+  },
+  {
+    "mois": "2026-07",
+    "resume": "SecNumCloud reste au cœur du débat sur les données de santé, et l'Europe allège le calendrier de l'AI Act.",
+    "themes": ["Cloud", "IA", "Réglementation"],
+    "actus": [
+      {
+        "titre": "Santé numérique : des éditeurs contestent le « totem » SecNumCloud",
+        "date": "2026-07",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/sante-numerique-un-collectif-dediteurs-accuse-letat-deriger-secnumcloud-en-totem-de-la-souverainete-au-risque-de-freiner-linnovation-en-ia.7INIA4T65NAKRHCZ52OFHDBFJA.html",
+        "resume": "Cinq entreprises de santé numérique demandent de ne pas imposer SecNumCloud pour les données de santé, au nom de l'innovation en IA. Le gouvernement confirme que le cloud de confiance reste un pilier de sa stratégie."
+      },
+      {
+        "titre": "La souveraineté ne se décrète pas, elle se construit",
+        "date": "2026-07-10",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/it-direction/dossier-283-la-souverainete-ne-se-decrete-pas-elle-se-construit",
+        "resume": "Le futur Cloud and AI Development Act européen prévoit un schéma de certification des clouds qui reprend certains principes français, comme l'immunité aux lois extraterritoriales."
+      },
+      {
+        "titre": "L'« AI Omnibus » entre en vigueur et reporte une partie de l'AI Act",
+        "date": "2026-07-27",
+        "source": "Next",
+        "lien": "https://next.ink/249636/le-2-aout-lai-act-avance-et-recule-a-la-fois/",
+        "resume": "Ce texte de simplification repousse l'application des règles pour les systèmes d'IA à haut risque à décembre 2027 et, pour les produits réglementés, à août 2028."
+      }
+    ]
+  },
+  {
+    "mois": "2026-06",
+    "resume": "La Commission européenne présente un paquet sur la souveraineté technologique : puces, cloud, IA et open source.",
+    "themes": ["Cloud", "IA", "Infra", "Réglementation"],
+    "actus": [
+      {
+        "titre": "La Commission présente un paquet pour la souveraineté technologique de l'Europe",
+        "date": "2026-06-03",
+        "source": "Commission européenne",
+        "lien": "https://france.representation.ec.europa.eu/informations-et-evenements/informations/la-commission-presente-un-paquet-pour-renforcer-la-souverainete-technologique-de-leurope-2026-06-03_fr?prefLang=en",
+        "resume": "Le paquet comprend le Chips Act 2.0, le Cloud and AI Development Act, une stratégie open source et un cadre européen unique pour évaluer la souveraineté des offres de cloud et d'IA."
+      },
+      {
+        "titre": "Bruxelles dégaine un plan massif pour maîtriser les puces, le cloud et l'IA",
+        "date": "2026-06",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/trop-dependante-leurope-contre-attaque-bruxelles-degaine-un-plan-massif-pour-enfin-maitriser-les-puces-le-cloud-et-lintelligence-artificielle.BNT7QY4JDFFKDEIACNW2JOE3UE.html",
+        "resume": "Le plan répond à la forte dépendance de l'Europe envers des fournisseurs situés hors de l'Union pour les technologies numériques essentielles."
+      },
+      {
+        "titre": "Ambassades numériques : délocaliser les coffres-forts de données souveraines",
+        "date": "2026-06",
+        "source": "CNIL (LINC)",
+        "lien": "https://linc.cnil.fr/ambassades-numeriques-de-la-delocalisation-des-coffres-forts-de-donnees-souveraines",
+        "resume": "Le laboratoire d'innovation de la CNIL analyse le concept d'« ambassade numérique » : héberger une copie des données vitales d'un État à l'étranger pour garantir sa continuité en cas de crise."
+      }
+    ]
+  },
+  {
+    "mois": "2026-05",
+    "resume": "Les nouvelles règles d'hébergement des données sensibles de l'État se précisent, et Bruxelles prépare une restriction des clouds américains.",
+    "themes": ["Cloud", "Réglementation"],
+    "actus": [
+      {
+        "titre": "Cloud souverain : les nouvelles règles pour héberger les données sensibles de l'État",
+        "date": "2026-05",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/cybersecurite/cloud-souverain-voici-les-nouvelles-regles-du-jeu-pour-heberger-les-donnees-sensibles-de-letat-avec-deux-ans-de-retard.OVFXWGNHYNGQZNMZGINRFOHJBU.html",
+        "resume": "Le décret d'application de l'article 31 de la loi SREN, signé le 14 avril, exige une protection contre l'accès d'autorités étrangères, ce qui vise implicitement la qualification SecNumCloud. Il arrive avec deux ans de retard."
+      },
+      {
+        "titre": "Bruxelles veut restreindre les clouds américains pour les données sensibles",
+        "date": "2026-05",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/informatique/gestion-des-donnees/amazon-microsoft-et-google-regnent-sur-le-cloud-europeen-bruxelles-veut-restreindre-leur-usage-pour-les-donnees-sensibles-des-administrations.R3NZXUSF7JAFXD6FDUIXSAZRCE.html",
+        "resume": "Le futur paquet européen ne bannirait pas les fournisseurs étrangers, mais imposerait de classer les données des administrations selon leur sensibilité."
+      },
+      {
+        "titre": "VivaTech 2026 : les éditeurs français misent sur « bien plus que du cloud souverain »",
+        "date": "2026-05",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/vivatech-2026-bien-plus-que-du-cloud-souverain-le-pari-des-editeurs-francais-face-aux-hyperscalers.XDMRMDBDBBCS3DAQFG5RMMVNXQ.html",
+        "resume": "Face aux hyperscalers américains, les éditeurs français veulent se différencier par des services complets et pas seulement par l'hébergement souverain."
+      }
+    ]
+  },
+  {
+    "mois": "2026-04",
+    "resume": "L'État fixe un objectif de réduction de ses dépendances extra-européennes et la Commission retient quatre fournisseurs de cloud souverain.",
+    "themes": ["Cloud", "Infra", "Réglementation"],
+    "actus": [
+      {
+        "titre": "L'État veut réduire ses dépendances numériques extra-européennes",
+        "date": "2026-04-08",
+        "source": "numerique.gouv.fr (DINUM)",
+        "lien": "https://www.numerique.gouv.fr/sinformer/espace-presse/souverainete-numerique-reduction-dependances-extra-europeennes/",
+        "resume": "La DINUM prévoit de remplacer Windows par Linux sur ses postes, et chaque ministère devra formaliser d'ici l'automne un plan de réduction de ses dépendances."
+      },
+      {
+        "titre": "L'État écarte Microsoft de ses systèmes critiques",
+        "date": "2026-04",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/souverainete-numerique-letat-jette-microsoft-hors-de-ses-systemes-critiques-et-accelere-la-reprise-en-main-de-ses-donnees-les-plus-sensibles.6QKIJYRCVJGYXMI7B54U7GRUIA.html",
+        "resume": "L'État accélère la reprise en main de ses données les plus sensibles, avec notamment la migration du Health Data Hub vers un hébergement souverain prévue d'ici fin 2026."
+      },
+      {
+        "titre": "Cloud souverain : la Commission attribue 180 M€ à quatre fournisseurs européens",
+        "date": "2026-04-17",
+        "source": "Commission européenne",
+        "lien": "https://france.representation.ec.europa.eu/informations/souverainete-numerique-la-commission-octroie-180-millions-deuros-quatre-fournisseurs-europeens-2026-04-17_fr",
+        "resume": "Ce marché sur six ans retient Post Telecom (avec Clever Cloud et OVHcloud), STACKIT, Scaleway et Proximus (avec S3NS, Clarence et Mistral)."
+      }
+    ]
+  },
+  {
+    "mois": "2026-03",
+    "resume": "L'ANSSI publie le référentiel qui accompagne NIS 2, et la doctrine d'achats numériques de l'État est officialisée.",
+    "themes": ["Cyber", "Réglementation", "Cloud"],
+    "actus": [
+      {
+        "titre": "L'ANSSI publie le Référentiel Cyber France (ReCyF) pour NIS 2",
+        "date": "2026-03-26",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/2026-03-26-l-anssi-publie-un-referentiel-accompagnant-la-conformite-nis2",
+        "resume": "Ce document de travail (version du 17 mars) détaille les mesures recommandées pour atteindre les objectifs de sécurité de NIS 2. Il reste provisoire tant que la directive n'est pas transposée en droit français."
+      },
+      {
+        "titre": "Achats publics numériques : l'État précise sa doctrine",
+        "date": "2026-03-27",
+        "source": "numerique.gouv.fr (DINUM)",
+        "lien": "https://www.numerique.gouv.fr/sinformer/espace-presse/achats-publics-numeriques-letat-precise-sa-doctrine/",
+        "resume": "Une circulaire du Premier ministre fixe la hiérarchie : mutualiser les solutions de l'État, puis acheter sur le marché, et développer en interne en dernier recours. La souveraineté devient un critère d'achat, sur un volume d'environ 4,5 Md€ par an."
+      },
+      {
+        "titre": "FIC 2026 : l'ANSSI réclame moins de dépendance numérique",
+        "date": "2026-03",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/actualites/lire-fic-2026-l-anssi-reclame-moins-de-dependance-numerique-99805.html",
+        "resume": "Au Forum InCyber, le directeur général de l'ANSSI, Vincent Strubel, plaide pour réduire la dépendance numérique et mieux maîtriser les risques qui en découlent."
+      },
+      {
+        "titre": "Semaine NumEco 2026 : sobriété et souveraineté numérique",
+        "date": "2026-03-17",
+        "source": "numerique.gouv.fr (DINUM)",
+        "lien": "https://ecoresponsable.numerique.gouv.fr/actualites/17mars-event-meae-dinum/",
+        "resume": "Une matinée d'échanges sur la façon de concilier transition numérique, transition écologique et souveraineté, alors que l'IA accroît les besoins en calcul et en ressources matérielles."
+      }
+    ]
+  },
+  {
+    "mois": "2026-02",
+    "resume": "Bercy fait de la souveraineté un critère central des achats numériques de l'État, et la French Tech gagne sa place dans la commande publique.",
+    "themes": ["Réglementation", "Cloud"],
+    "actus": [
+      {
+        "titre": "L'État place la souveraineté comme critère pour ses achats IT",
+        "date": "2026-02-05",
+        "source": "Le Monde Informatique",
+        "lien": "https://www.lemondeinformatique.fr/actualites/lire-l-etat-place-la-souverainete-comme-critere-pour-ses-achats-it-99286.html",
+        "resume": "Le projet de circulaire de Bercy retient trois critères de souveraineté : l'immunité aux lois extraterritoriales, la capacité à remplacer une solution et la maîtrise des technologies clés."
+      },
+      {
+        "titre": "« Je Choisis La French Tech » : l'État veut doubler ses achats auprès des start-up",
+        "date": "2026-02-17",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/start-up/french-tech/souverainete-numerique-letat-veut-doubler-le-volume-dachats-publics-realises-aupres-des-start-up-francaises-dici-2027.CDVF72ZZIZCP3OJ4XYNHY7U7NY.html",
+        "resume": "Un réseau d'ambassadeurs est créé dans chaque ministère pour intégrer les solutions des start-up françaises, avec l'objectif de doubler ce volume d'achats d'ici 2027."
+      },
+      {
+        "titre": "Health Data Hub : bascule directe vers un hébergement SecNumCloud",
+        "date": "2026-02",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/cybersecurite/le-recap-cyber/souverainete-numerique-letat-entame-sa-cure-de-desintox.QL5REYSMEZEKTKYT2XVFSKMXVQ.html",
+        "resume": "Le gouvernement renonce à la « solution intercalaire » et annonce que la plateforme des données de santé, hébergée chez Microsoft, migrera directement vers un cloud qualifié SecNumCloud."
+      }
+    ]
+  },
+  {
+    "mois": "2026-01",
+    "resume": "La Commission propose de réviser le Cybersecurity Act et de modifier NIS 2, mais la presse spécialisée juge le volet cloud souverain trop faible.",
+    "themes": ["Cyber", "Réglementation", "Cloud"],
+    "actus": [
+      {
+        "titre": "Bruxelles renforce la cybersécurité : révision du Cybersecurity Act et de NIS 2",
+        "date": "2026-01-20",
+        "source": "Commission européenne",
+        "lien": "https://commission.europa.eu/news-and-media/news/new-measures-strengthen-cybersecurity-resilience-and-capabilities-2026-01-20_en",
+        "resume": "Le paquet révise le cadre européen de certification de cybersécurité, vise les risques liés aux fournisseurs de pays tiers et simplifie la conformité à NIS 2 pour près de 28 700 entreprises."
+      },
+      {
+        "titre": "Cybersécurité de façade, souveraineté abandonnée sur le cloud",
+        "date": "2026-01",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/cybersecurite/cybersecurite-de-facade-souverainete-abandonnee-lenorme-renoncement-europeen-sur-le-cloud.76RAUPR3BJHUDGDD2JRQBEUB5U.html",
+        "resume": "La future certification cloud européenne se limiterait à la sécurité opérationnelle, sans critère sur l'exposition des fournisseurs aux lois étrangères : AWS, Azure et Google Cloud pourraient donc être certifiés."
+      },
+      {
+        "titre": "Dépendances technologiques : l'Europe vulnérable sur les semi-conducteurs",
+        "date": "2026-01",
+        "source": "L'Usine Digitale",
+        "lien": "https://www.usine-digitale.fr/souverainete/souverainete-numerique-entre-mythe-dindependance-et-realite-industrielle.GGIFCDQNQFCADAO5MCKOFWX2QU.html",
+        "resume": "L'Europe représente moins de 10 % de la production mondiale de semi-conducteurs, et la Chine concentre près de 70 % de l'extraction des métaux critiques. Sans maîtrise des composants et des logiciels, l'autonomie numérique reste illusoire."
+      }
+    ]
+  }
+]

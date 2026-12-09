@@ -1,21 +1,29 @@
 name: Veille Souverainete Numerique
 
+# Le 1er de chaque mois : prépare la carte du mois précédent dans data/veille.json,
+# la commite sur main puis relance le déploiement GitHub Pages.
+
 on:
   schedule:
     - cron: "0 7 1 * *"
   workflow_dispatch:
     inputs:
-      reason:
-        description: "Raison du declenchement manuel (facultatif)"
+      mois:
+        description: "Mois à (re)générer, au format AAAA-MM (vide = mois précédent)"
         required: false
-        default: "Test manuel"
+        default: ""
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
 
 jobs:
-  send-veille:
-    name: Générer et envoyer le rapport
+  update-veille:
+    name: Mettre à jour la veille du mois
     runs-on: ubuntu-latest
 
     steps:
@@ -30,36 +38,41 @@ jobs:
       - name: Installer les dependances Python
         run: pip install anthropic
 
-      - name: Verifier les secrets
-        run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "ERREUR : ANTHROPIC_API_KEY manquant" && exit 1; fi
-          if [ -z "$EMAIL_FROM" ];        then echo "ERREUR : EMAIL_FROM manquant"        && exit 1; fi
-          if [ -z "$EMAIL_TO" ];          then echo "ERREUR : EMAIL_TO manquant"          && exit 1; fi
-          if [ -z "$EMAIL_PASSWORD" ];    then echo "ERREUR : EMAIL_PASSWORD manquant"    && exit 1; fi
-          echo "Tous les secrets sont presents."
+      - name: Generer le mois dans data/veille.json
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EMAIL_FROM:        ${{ secrets.EMAIL_FROM }}
-          EMAIL_TO:          ${{ secrets.EMAIL_TO }}
-          EMAIL_PASSWORD:    ${{ secrets.EMAIL_PASSWORD }}
+          VEILLE_MOIS: ${{ inputs.mois }}
+        run: python update_veille.py
 
-      - name: Executer send_veille_websearch.py
+      - name: Publier (commit + push)
+        id: publier
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EMAIL_FROM:        ${{ secrets.EMAIL_FROM }}
-          EMAIL_TO:          ${{ secrets.EMAIL_TO }}
-          EMAIL_PASSWORD:    ${{ secrets.EMAIL_PASSWORD }}
-        run: python send_veille_websearch.py
-
-      - name: Resume succes
-        if: success()
+          VEILLE_MOIS: ${{ inputs.mois }}
         run: |
-          echo "## Rapport envoye avec succes" >> $GITHUB_STEP_SUMMARY
-          echo "Date : $(date '+%d/%m/%Y %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
-          echo "Destinataire : ${{ secrets.EMAIL_TO }}" >> $GITHUB_STEP_SUMMARY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/veille.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement a publier."
+            echo "publie=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Veille : mise a jour automatique ${VEILLE_MOIS:-du mois precedent}"
+            git push
+            echo "publie=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Resume echec
-        if: failure()
+      # Un push fait avec GITHUB_TOKEN ne declenche pas toujours Pages : on le demande explicitement
+      - name: Relancer le deploiement GitHub Pages
+        if: steps.publier.outputs.publie == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Le deploiement Pages n'a pas pu etre relance automatiquement."
+
+      - name: Resume
+        if: always()
         run: |
-          echo "## Echec de l'envoi du rapport" >> $GITHUB_STEP_SUMMARY
-          echo "Verifiez les secrets GitHub et les logs ci-dessus." >> $GITHUB_STEP_SUMMARY
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "## Veille mise a jour" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "## Echec : rien n'a ete publie, voir les logs ci-dessus" >> $GITHUB_STEP_SUMMARY
+          fi

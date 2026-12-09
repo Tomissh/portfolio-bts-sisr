@@ -15,8 +15,10 @@ Portfolio personnel (BTS SIO option SISR) en **site statique d'une seule page**,
 | `images/PhotoTom.jpg` | Photo de profil |
 | `documents/CV-Tom-Omnes.pdf` | CV (bouton « CV » du header) |
 | `documents/E5-Tableau-de-synthese.pdf` | Tableau de synthèse de l'épreuve E5 (section Alternance) |
-| `send_veille_websearch.py` | Génère le rapport de veille mensuel (Claude + web search) et l'envoie par email |
-| `.github/workflows/veille.yml` | Lance le script le 1er de chaque mois à 7h UTC (+ déclenchement manuel) |
+| `images/logo-isi.svg` | Logo iSi Solutions (section Alternance) |
+| `data/veille.json` | **Contenu de la veille** : une entrée par mois (chargée par la page) |
+| `update_veille.py` | Prépare la veille du mois précédent (Claude + web search) et l'ajoute à `data/veille.json` |
+| `.github/workflows/veille.yml` | Lance le script le 1er de chaque mois à 7h UTC, commite et publie (+ déclenchement manuel) |
 | `.claude/launch.json` | Config de preview Claude Code : `portfolio-dev` (`python -m http.server 5500`). Ignoré par git (`.gitignore`), à recréer sur un nouveau clone. |
 
 ## Lancer en local
@@ -29,52 +31,58 @@ Puis ouvrir http://localhost:5500. Pas de build : chaque push sur `main` est pub
 
 ## Sections de `index.html` (ancres)
 
-`#top` (hero), `#propos`, `#parcours` (timeline verticale), `#alternance` (+ lien PDF E5), `#projets` (cartes avec popup de détail : la modale est remplie à partir du `.projet-detail` de la carte cliquée), `#veille` (carrousel filtrable), `#contact` (formulaire).
+`#top` (hero), `#propos` (photo + présentation, compétences, centres d'intérêt avec le parcours handball), `#parcours` (timeline verticale), `#alternance` (iSi Solutions, poste de technicien support, + lien PDF E5), `#projets` (3 projets de formation avec statut « Réalisé » / « En cours » ; popup de détail remplie à partir du `.projet-detail` de la carte cliquée), `#veille` (carrousel de cartes mensuelles générées depuis `data/veille.json`), `#contact` (cartes Email et Localisation).
 
-Le JS gère : le lien actif de la nav au scroll, les animations d'apparition (`IntersectionObserver`), la timeline, l'effet au survol de la souris (`pointermove`), le carrousel de compétences, les filtres et le carrousel de veille, les modales et la validation du formulaire de contact.
+Le JS gère : le lien actif de la nav au scroll, les animations d'apparition (`IntersectionObserver`), la timeline, l'effet au survol de la souris (`pointermove`), le carrousel de compétences, le chargement et le carrousel de veille, les modales et l'année du footer.
 
 ## Veille technologique (thème : souveraineté numérique)
 
-### Pipeline automatique
+### Format des données
 
-1. Le 1er du mois, `veille.yml` exécute `send_veille_websearch.py` (Python 3.11, `pip install anthropic`).
-2. Le script appelle Claude (`claude-haiku-4-5-20251001`) avec l'outil **web search** (5 recherches max, domaines de confiance seulement : ANSSI, CNIL, Légifrance, europa.eu, numerique.gouv.fr, silicon.fr, LeMondeInformatique, Usine Digitale, Next INpact).
-3. Un email part avec le rapport HTML **et une pièce jointe `.txt` contenant les blocs HTML des nouvelles cartes**, prêts à coller.
-4. **Étape manuelle** : coller ces cartes dans `index.html`, puis committer.
+`data/veille.json` est un tableau, du mois le plus récent au plus ancien :
 
-Secrets GitHub nécessaires (Settings → Secrets → Actions) : `ANTHROPIC_API_KEY` (web search activé dans la Console Anthropic), `EMAIL_FROM`, `EMAIL_TO`, `EMAIL_PASSWORD` (App Password Gmail). Coût ≈ 0,05 € par rapport.
+```json
+{
+  "mois": "2026-11",
+  "resume": "2 phrases de synthèse du mois",
+  "themes": ["Cyber", "Réglementation"],
+  "actus": [
+    { "titre": "…", "date": "2026-11-17", "source": "L'Usine Digitale", "lien": "https://…", "resume": "…" }
+  ]
+}
+```
 
-> ⚠️ En changeant de compte Anthropic/Claude, si la clé API venait de l'ancien compte : créer une nouvelle clé, activer le web search, et mettre à jour le secret `ANTHROPIC_API_KEY` du repo.
+- Une carte par mois ; un clic ouvre la liste de ses actualités avec leurs liens.
+- Chaque actu est classée dans le **mois où elle s'est produite** (`date` en `AAAA-MM-JJ`, ou `AAAA-MM`).
+- Thèmes possibles (couleurs des tags) : RGPD, Cloud, IA, Cyber, Réglementation, Identité, Infra.
+- Le texte est inséré avec `textContent` (pas de HTML) et seuls les liens `http(s)` sont affichés.
+- Modifier à la main = éditer le JSON puis committer. Le site doit être servi en HTTP (`fetch`) : en ouvrant `index.html` directement depuis le disque, la veille ne se charge pas.
 
-### Ajouter des cartes à la main
+### Pipeline automatique (publication directe)
 
-Dans `#veilleTrack`, ajouter les nouvelles cartes **en haut** (avant `CARTE 10`), selon la structure documentée en commentaire :
+1. Le 1er du mois à 7h UTC, `veille.yml` exécute `update_veille.py` (Python 3.11, `pip install anthropic`).
+2. Le script traite le **mois précédent** : Claude (`claude-opus-5-5`) fait jusqu'à 8 recherches web sur les sources de confiance seulement (ANSSI/cyber.gouv.fr, CNIL, Légifrance, europa.eu, numerique.gouv.fr, Silicon, LeMondeInformatique, L'Usine Digitale, Next) et renvoie le mois au format JSON.
+3. Contrôles avant écriture : actus datées du bon mois, liens sur les domaines autorisés et joignables (403 accepté, certains sites bloquent les robots), au moins 2 actus valides. Sinon le job échoue et **rien n'est publié**.
+4. Le mois est fusionné dans `data/veille.json` (un mois existant est remplacé), commité par `github-actions[bot]` sur `main`, puis le déploiement Pages est relancé.
 
-- `data-themes` : thèmes séparés par un espace (filtres existants : Cyber, Réglementation, Identité…)
-- `data-mois` : `AAAA-MM`
-- `data-detail` : texte long de la modale (`\n` autorisé)
-- `data-link` / `data-link-label` : article source
+Relancer un mois à la main : onglet Actions → « Veille Souverainete Numerique » → *Run workflow*, champ `mois` = `AAAA-MM` (vide = mois précédent).
 
-Pour un nouveau mois, ajouter aussi l'option dans `<select id="filterMois">` : `<option value="mois-AAAA-MM">Mois AAAA</option>`. Le commentaire d'exemple dans le HTML contient une faute (`mosis-`), le bon préfixe est `mois-`.
+Secret GitHub nécessaire : `ANTHROPIC_API_KEY` (web search activé dans la Console Anthropic). Les anciens secrets `EMAIL_FROM`, `EMAIL_TO`, `EMAIL_PASSWORD` ne servent plus et peuvent être supprimés. Coût estimé : quelques dizaines de centimes par mois.
 
-## Formulaire de contact
+Le commit mensuel garde le dépôt actif : GitHub ne désactive plus le workflow pour inactivité (60 jours sans commit).
 
-`<form id="contactForm" data-endpoint="" data-email="...">` :
-- `data-endpoint` vide : ouvre la messagerie du visiteur avec le message prérempli (`mailto:`).
-- Pour recevoir les messages directement : créer un formulaire sur formspree.io et mettre son URL dans `data-endpoint`.
-- Champ `_gotcha` caché = piège anti-spam.
+## Contact
 
-## État (au 2026-10-23, dernier commit `64834bc` « Update README with project documentation »)
+Pas de formulaire : deux cartes (Email de l'école en `mailto:`, Localisation). L'année du footer est mise à jour par le JS (`#year`).
 
-Fait : refonte du header et du style, carrousel de compétences, animations, bouton CV, popups de projets, timeline verticale, section Alternance + PDF E5, formulaire de contact.
+## État (au 2026-12-09)
+
+Fait : photo, À propos (compétences, handball), Parcours, Alternance (logo iSi Solutions), Projets (AD, serveur de fichiers, FOG + OPNsense), veille mensuelle de janvier à novembre 2026 avec publication automatique, Contact sous forme de cartes (formulaire et faux numéro retirés).
 
 À faire / à vérifier :
-- [ ] Le téléphone affiché (`06 12 34 56 78`) est un **placeholder**, à remplacer ou retirer.
-- [ ] Footer `© 2025`, à mettre à jour.
-- [ ] Les cartes de veille s'arrêtent à **avril 2026** : intégrer les rapports reçus depuis (et ajouter les options de mois).
-- [ ] Choisir entre le mode `mailto:` et Formspree pour le formulaire de contact.
-- [ ] **Workflow `veille.yml` désactivé par GitHub** (`disabled_inactivity`, après 60 jours sans commit) : dernier rapport le 2026-06-01, aucun depuis juillet. Le réactiver (onglet Actions → « Enable workflow », ou `gh workflow enable veille.yml`), puis le lancer à la main pour vérifier que la clé API est toujours valide. Les secrets datent du 2026-03-18.
-- [ ] Le modèle `claude-haiku-4-5-20251001` du script est ancien : envisager de passer à un modèle plus récent si l'appel échoue.
+- [ ] Contact : ajouter une carte LinkedIn quand l'URL du profil sera connue.
+- [ ] Tableau de synthèse E5 : à remplir plus tard (le PDF actuel est le modèle vide).
+- [ ] Vérifier le premier passage automatique de la veille le 1er janvier 2027 (mois de décembre).
 
 ## Conventions
 
